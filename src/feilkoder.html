@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Feilkoder – Gi Hvitevarer AS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fb, #f2f8f5);
+      color: #222;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e73be;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      background: #ffffffcc;
+      border: 1px solid #d0d7e2;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #1e73be;
+      font-weight: 600;
+      transition: all .25s ease;
+      display: inline-block;
+    }
+
+    .nav-btn:hover {
+      background: #e7f1ff;
+      border-color: #bcd4f5;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30,115,190,0.15);
+    }
+
+    /* Page */
+    h1 {
+      margin-top: 40px;
+      font-size: 2rem;
+    }
+
+    .error-code-form {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e0e0e0;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .error-code-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .error-code-form select,
+    .error-code-form input {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d0d0d0;
+      font: inherit;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: all .25s ease;
+      cursor: pointer;
+      border: 1px solid #d0d7e2;
+      background: #ffffffcc;
+      color: #1e73be;
+    }
+
+    .btn:hover {
+      background: #e7f1ff;
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: #1e73be;
+      color: #fff;
+      border-color: #1e73be;
+      box-shadow: 0 6px 16px rgba(30,115,190,0.25);
+    }
+
+    .btn.primary:hover {
+      background: #195f9b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(30,115,190,0.3);
+    }
+
+    .error-code-result {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e0e0e0;
+    }
+
+    .error-code-result ul {
+      padding-left: 18px;
+    }
+
+    /* SVG icons */
+    .icon {
+      width: 70px;
+      height: 70px;
+      stroke: #1e73be;
+      stroke-width: 4;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.6s ease;
+      margin-bottom: 10px;
+    }
+
+    .icon.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .icon:hover {
+      transform: scale(1.08);
+      stroke: #155a8f;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .icon:hover {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 16px 0 24px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <div class="logo">Gi Hvitevarer AS</div>
+
+    <nav class="main-nav">
+      <a class="nav-btn" href="index.html">Hjem</a>
+      <a class="nav-btn" href="tjenester.html">Våre tjenester</a>
+      <a class="nav-btn" href="bestill.html">Bestill tjeneste</a>
+      <a class="nav-btn" href="feilkoder.html">Feilkoder</a>
+      <a class="nav-btn" href="priser.html">Priser</a>
+      <a class="nav-btn" href="om-oss.html">Om oss</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <h1>Feilkoder</h1>
+  <p>Velg type hvitevare, merke og modell for å se vanlige feilkoder.</p>
+
+  <form class="error-code-form">
+    <label>Type hvitevare</label>
+    <select id="type">
+      <option value="">Velg type</option>
+      <option value="vaskemaskin">Vaskemaskin</option>
+      <option value="oppvaskmaskin">Oppvaskmaskin</option>
+      <option value="kjoleskap">Kjøleskap / Fryser</option>
+      <option value="komfyr">Komfyr / Stekeovn</option>
+      <option value="torketrommel">Tørketrommel</option>
+    </select>
+
+    <label>Merke</label>
+    <select id="merke">
+      <option value="">Velg merke</option>
+      <option value="bosch">Bosch</option>
+      <option value="siemens">Siemens</option>
+      <option value="miele">Miele</option>
+      <option value="aeg">AEG</option>
+      <option value="electrolux">Electrolux</option>
+    </select>
+
+    <label>Modell</label>
+    <input id="modell" type="text" placeholder="F.eks. WAT2869LSN">
+
+    <button type="button" class="btn primary" id="vis-feilkoder">Vis feilkoder</button>
+  </form>
+
+  <div id="feilkoder-resultat" class="error-code-result">
+    <h2>Vanlige feilkoder</h2>
+    <ul id="feilkoder-liste">
+      <li>Velg type, merke og modell for å se typiske feilkoder.</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer class="container">
+  © <span id="year"></span> Gi Hvitevarer AS
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const btnVis = document.getElementById('vis-feilkoder');
+  const liste = document.getElementById('feilkoder-liste');
+
+  btnVis.addEventListener('click', () => {
+    const type = document.getElementById('type').value;
+    const merke = document.getElementById('merke').value;
+
+    liste.innerHTML = '';
+
+    if (!type || !merke) {
+      liste.innerHTML = '<li>Vennligst velg både type og merke.</li>';
+      return;
+    }
+
+    const items = [
+      'E01 – Problem med vanninntak.',
+      'E02 – Problem med avløp / pumpe.',
+      'E03 – Overoppheting eller temperatursensor.',
+      'E04 – Motorfeil eller blokkert trommel.',
+      'E05 – Elektronikkfeil, krever diagnose.'
+    ];
+
+    items.forEach(code => {
+      const li = document.createElement('li');
+      li.textContent = code;
+      liste.appendChild(li);
+    });
+  });
+
+  const icons = document.querySelectorAll('.icon');
+
+  function revealIcons() {
+    const trigger = window.innerHeight * 0.85;
+
+    icons.forEach(icon => {
+      const top = icon.getBoundingClientRect().top;
+      if (top < trigger) {
+        icon.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealIcons);
+  revealIcons();
+</script>
+
+</body>
+</html>

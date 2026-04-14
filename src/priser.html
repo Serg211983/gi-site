@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Priser – Gi Hvitevarer AS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <div class="logo">Gi Hvitevarer AS</div>
+    <nav class="main-nav">
+      <a class="nav-btn" href="index.html">Hjem</a>
+      <a class="nav-link" href="tjenester.html">Våre tjenester</a>
+      <a class="nav-link" href="bestill.html">Bestill tjeneste</a>
+      <a class="nav-link" href="feilkoder.html">Feilkoder</a>
+      <a class="nav-link active" href="priser.html">Priser</a>
+      <a class="nav-link" href="om-oss.html">Om oss</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Priser</h1>
+  <p>Nedenfor finner du veiledende gjennomsnittspriser på reparasjon av hvitevarer. Endelig pris avhenger av feil, deler og reisetid.</p>
+
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th>Tjeneste</th>
+        <th>Beskrivelse</th>
+        <th>Pris (ca.)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Utrykning og diagnose</td>
+        <td>Inkluderer oppmøte, feilsøking og prisoverslag.</td>
+        <td>990–1 290 NOK</td>
+      </tr>
+      <tr>
+        <td>Reparasjon enkel feil</td>
+        <td>Mindre reparasjoner uten dyre deler.</td>
+        <td>1 500–2 500 NOK</td>
+      </tr>
+      <tr>
+        <td>Reparasjon større feil</td>
+        <td>Bytte av motor, pumpe, elektronikk o.l.</td>
+        <td>2 500–4 500 NOK</td>
+      </tr>
+      <tr>
+        <td>Tillegg deler</td>
+        <td>Originale eller godkjente reservedeler.</td>
+        <td>Etter avtale</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-actions">
+    <a href="bestill.html" class="btn primary">Bestill tekniker</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    © <span id="year"></span> Gi Hvitevarer AS
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
